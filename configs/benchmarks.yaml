@@ -1,0 +1,37 @@
+# Benchmark registry. Paths are relative to this file. Point them at the extracted OmniSQL bundle
+# (huggingface.co/datasets/seeklhy/OmniSQL-datasets -> data.zip) or at the official releases.
+# ASSUMPTION: the sub-paths below follow common layouts; open your extracted folder and adjust.
+# Each data_file is a JSON/JSONL list of {db_id, question, SQL|query|gold_sql, [evidence]}.
+bird_dev:
+  data_file: ../data/bird/dev.json
+  db_root: ../data/bird/dev_databases
+  use_evidence: true
+spider_dev:
+  data_file: ../data/spider/dev.json
+  db_root: ../data/spider/database
+  order_sensitive: true
+spider_test:
+  data_file: ../data/spider/test.json
+  db_root: ../data/spider/test_database
+  order_sensitive: true
+spider2_sqlite:
+  data_file: ../data/spider2-sqlite/test.json
+  db_root: ../data/spider2-sqlite/databases
+  use_evidence: true
+  eval_timeout_s: 60
+spider_dk:
+  data_file: ../data/spider_dk/dev.json
+  db_root: ../data/spider/database
+spider_syn:
+  data_file: ../data/spider_syn/dev.json
+  db_root: ../data/spider/database
+spider_realistic:
+  data_file: ../data/spider_realistic/dev.json
+  db_root: ../data/spider/database
+ehrsql:
+  data_file: ../data/ehrsql/dev.json
+  db_root: ../data/ehrsql/databases
+  use_evidence: true
+sciencebenchmark:
+  data_file: ../data/sciencebenchmark/dev.json
+  db_root: ../data/sciencebenchmark/databases

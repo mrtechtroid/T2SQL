@@ -1,0 +1,35 @@
+# t2sql configuration. Everything here has a default; override only what you need.
+arctic:                       # Arctic-Text2SQL-R1 via vLLM (scripts/serve_arctic.sh)
+  base_url: http://localhost:8001/v1
+  model: arctic
+  temperature: 0.0            # greedy for n_candidates=1; sampling uses budgets.sample_temperature
+  max_tokens: 4096
+  timeout_s: 180
+orchestrator:                 # small tool-calling model via vLLM (scripts/serve_orchestrator.sh)
+  base_url: http://localhost:8002/v1
+  model: orchestrator
+  max_tokens: 768
+  timeout_s: 30
+  extra_body:
+    chat_template_kwargs: {enable_thinking: false}
+
+db:                           # the LIVE engine. Arctic always writes SQLite; SQL is transpiled to this engine.
+  engine: sqlite              # sqlite | postgres | mysql
+  path: ./my.sqlite           # sqlite
+  # dsn: postgresql://t2sql_ro:***@host:5432/mydb      # postgres (or host/port/user/password/database)
+  # schema: public
+  # host: localhost / port: 3306 / user / password / database    # mysql
+
+budgets:
+  learn_max_seconds: 30       # wall-clock cap for the Learn stage
+  learn_max_tool_calls: 12
+  row_limit: 10               # rows in dry runs, previews and probes
+  statement_timeout_s: 10
+  n_candidates: 1             # >1 enables sampling + execution-result voting
+  max_repair_rounds: 3
+  max_tables_in_prompt: 12
+  fingerprint_row_limit: 1000 # rows hashed (never shown to any model) to compare candidates when n_candidates > 1
+
+features: v3                  # v0 generate+inner loop | v1 +orient | v2 +probes/sub-questions | v3 +sampling/voting/disagreement
+# glossary_path: configs/glossary.example.yaml
+# log_dir: runs/logs          # appends every result (incl. failure log + trace) to runs.jsonl

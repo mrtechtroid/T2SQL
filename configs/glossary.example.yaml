@@ -1,0 +1,9 @@
+# Static knowledge that cannot be learned from data. All sections optional.
+metrics:
+  revenue: "SUM(orders.total_amount) over orders with status = 'paid'"
+  active customer: "customer with at least one paid order in the last 90 days"
+joins:
+  - "orders.customer_id = customers.id"
+  - "order_items.order_id = orders.id"
+columns:
+  orders.total_amount: "order total in USD, tax excluded"

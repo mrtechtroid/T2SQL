@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "t2sql"
+version = "0.1.0"
+description = "Autonomous online text-to-SQL pipeline: Arctic-Text2SQL-R1 + small tool-calling orchestrator"
+requires-python = ">=3.10"
+dependencies = [
+  "sqlglot>=25",
+  "httpx>=0.27",
+  "pyyaml>=6",
+]
+
+[project.optional-dependencies]
+postgres = ["psycopg[binary]>=3.1"]
+mysql = ["pymysql>=1.1"]
+api = ["fastapi>=0.110", "uvicorn>=0.29"]
+serve = ["vllm"]
+quantize = ["llmcompressor", "datasets"]
+dev = ["pytest>=8", "fastapi>=0.110", "uvicorn>=0.29", "httpx>=0.27"]
+all = ["psycopg[binary]>=3.1", "pymysql>=1.1", "fastapi>=0.110", "uvicorn>=0.29"]
+
+[project.scripts]
+t2sql = "t2sql.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+t2sql = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
